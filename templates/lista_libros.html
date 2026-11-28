@@ -1,0 +1,47 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Lista de libros - Biblioteca{% endblock %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary">📚 Listado de libros</h2>
+
+        <a href="{{ url_for('registro_de_libros') }}"
+           class="btn btn-success">
+            + Registrar libro
+        </a>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-hover table-bordered">
+
+            <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Stock</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaLibros">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        listarLibros();
+    });
+</script>
+
+{% endblock %}
