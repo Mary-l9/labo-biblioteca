@@ -92,14 +92,36 @@ def listado_de_prestamos():
 
 
 # GET /api/libros/
-@app.route('/api/libros/', methods = ['GET'])
+@app.route('/api/libros/', methods=['GET'])
 @jwt_required()
 def listar_libros():
     cursor = mysql.connection.cursor()
-    sql = "SELECT * FROM libros"
+
+    sql = """
+        SELECT
+            l.*,
+            l.stock AS disponibles,
+            (
+                SELECT COUNT(*)
+                FROM prestamos p
+                WHERE p.libro_id = l.id
+                AND p.estado <> 'devuelto'
+            ) AS prestados,
+            (
+                l.stock + (
+                    SELECT COUNT(*)
+                    FROM prestamos p
+                    WHERE p.libro_id = l.id
+                    AND p.estado <> 'devuelto'
+                )
+            ) AS stock_total
+        FROM libros l
+    """
+
     cursor.execute(sql)
     libros = cursor.fetchall()
     cursor.close()
+
     return jsonify(libros)
 
 #GET /api/libros/<id>

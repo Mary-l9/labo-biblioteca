@@ -1,4 +1,5 @@
-﻿{% extends "base.html" %}
+﻿
+{% extends "base.html" %}
 
 {% block title %}Gestión de préstamos - Biblioteca{% endblock %}
 
@@ -8,25 +9,18 @@
 
     <div class="text-center mb-4">
         <h1 class="text-primary">📚 Gestión de préstamos</h1>
-        <p class="lead">
-            Registro y devolución de préstamos
-        </p>
+        <p class="lead">Registro y devolución de préstamos</p>
     </div>
 
     <!-- REGISTRAR PRÉSTAMO -->
     <section class="card shadow p-4 mb-4">
 
-        <h2 class="h4 text-primary mb-3">
-            📝 Nuevo préstamo
-        </h2>
+        <h2 class="h4 text-primary mb-3">📝 Nuevo préstamo</h2>
 
         <form id="formPrestamo">
 
             <div class="mb-3">
-                <label for="libro" class="form-label">
-                    Libro disponible
-                </label>
-
+                <label for="libro" class="form-label">Libro disponible</label>
                 <select id="libro" class="form-select" required>
                     <option value="">Cargando libros...</option>
                 </select>
@@ -43,14 +37,10 @@
                     class="form-control"
                     maxlength="100"
                     required
-                    placeholder="Ej. María Quispe"
-                >
+                    placeholder="Ej. María Quispe">
             </div>
 
-            <button
-                id="btnRegistrar"
-                type="submit"
-                class="btn btn-primary">
+            <button type="submit" class="btn btn-primary">
                 Registrar préstamo
             </button>
 
@@ -58,23 +48,14 @@
 
     </section>
 
-    <!-- MENSAJES -->
-    <div
-        id="mensaje"
-        class="alert d-none"
-        role="status"
-        aria-live="polite">
-    </div>
-
-    <!-- LISTADO DE PRÉSTAMOS -->
-    <section class="card shadow p-4">
+    <!-- PRÉSTAMOS PENDIENTES -->
+    <section class="card shadow p-4 mb-4">
 
         <h2 class="h4 text-primary mb-3">
             📖 Préstamos pendientes
         </h2>
 
         <div class="table-responsive">
-
             <table class="table table-striped table-hover table-bordered">
 
                 <thead class="table-primary">
@@ -90,10 +71,38 @@
                 </tbody>
 
             </table>
+        </div>
 
+    </section>
+
+    <!-- PRÉSTAMOS DEVUELTOS -->
+    <section class="card shadow p-4 mb-4">
+
+        <h2 class="h4 text-success mb-3">
+            ✅ Préstamos devueltos
+        </h2>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover table-bordered">
+
+                <thead class="table-success">
+                    <tr>
+                        <th>ID</th>
+                        <th>Libro</th>
+                        <th>Estudiante</th>
+                        <th>Estado</th>
+                        <th>Fecha de devolución</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaDevueltos">
+                </tbody>
+
+            </table>
         </div>
 
     </section>
 
 </main>
+
 {% endblock %}

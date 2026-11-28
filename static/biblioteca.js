@@ -87,6 +87,8 @@ async function solicitarLibros(url, opciones = {}) {
 }
 
 // LISTAR LIBROS
+
+// LISTAR LIBROS
 async function listarLibros() {
     try {
         let respuesta = await solicitarLibros("/api/libros/");
@@ -108,7 +110,9 @@ async function listarLibros() {
             fila.insertCell().textContent = data[i].id;
             fila.insertCell().textContent = data[i].titulo;
             fila.insertCell().textContent = data[i].autor;
-            fila.insertCell().textContent = data[i].stock;
+            fila.insertCell().textContent = data[i].stock_total;
+            fila.insertCell().textContent = data[i].disponibles;
+            fila.insertCell().textContent = data[i].prestados;
 
             let celda = fila.insertCell();
 
@@ -371,10 +375,14 @@ async function cargarLibros() {
 }
 
 // LISTAR PRÉSTAMOS PENDIENTES
-async function cargarPrestamos() {
-    let tabla = document.getElementById("tablaPrestamos");
 
-    if (!tabla) return;
+// LISTAR PRÉSTAMOS PENDIENTES Y DEVUELTOS
+async function cargarPrestamos() {
+
+    let tablaPendientes = document.getElementById("tablaPrestamos");
+    let tablaDevueltos = document.getElementById("tablaDevueltos");
+
+    if (!tablaPendientes || !tablaDevueltos) return;
 
     try {
         let respuesta = await fetch("/api/prestamos");
@@ -384,14 +392,21 @@ async function cargarPrestamos() {
             throw new Error(data.error || "Error al cargar préstamos");
         }
 
-        tabla.innerHTML = "";
-        let cantidad = 0;
+        tablaPendientes.innerHTML = "";
+        tablaDevueltos.innerHTML = "";
+
+        let pendientes = 0;
+        let devueltos = 0;
 
         for (let i = 0; i < data.length; i++) {
-            if (data[i].estado === "pendiente") {
-                cantidad++;
 
-                let fila = tabla.insertRow();
+            let fila;
+
+            if (data[i].estado === "pendiente") {
+
+                pendientes++;
+
+                fila = tablaPendientes.insertRow();
 
                 fila.insertCell().textContent = data[i].id;
                 fila.insertCell().textContent = data[i].libro;
@@ -407,20 +422,43 @@ async function cargarPrestamos() {
                 };
 
                 fila.insertCell().appendChild(boton);
+
+            } else if (data[i].estado === "devuelto") {
+
+                devueltos++;
+
+                fila = tablaDevueltos.insertRow();
+
+                fila.insertCell().textContent = data[i].id;
+                fila.insertCell().textContent = data[i].libro;
+                fila.insertCell().textContent = data[i].estudiante;
+
+                let estado = fila.insertCell();
+                estado.textContent = "Devuelto";
+                estado.className = "text-success fw-bold";
+
+                fila.insertCell().textContent =
+                    data[i].fecha_devolucion || "No registrada";
             }
         }
 
-        if (cantidad === 0) {
-            let fila = tabla.insertRow();
+        if (pendientes === 0) {
+            let fila = tablaPendientes.insertRow();
             let celda = fila.insertCell();
-
             celda.colSpan = 4;
             celda.textContent = "No hay préstamos pendientes";
         }
 
+        if (devueltos === 0) {
+            let fila = tablaDevueltos.insertRow();
+            let celda = fila.insertCell();
+            celda.colSpan = 5;
+            celda.textContent = "Todavía no hay préstamos devueltos";
+        }
+
     } catch (error) {
         console.error(error);
-        alert("Error al cargar los préstamos");
+        alert("Error al cargar los préstamos: " + error.message);
     }
 }
 

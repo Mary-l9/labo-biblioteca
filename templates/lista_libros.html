@@ -1,4 +1,5 @@
-﻿{% extends "base.html" %}
+﻿
+{% extends "base.html" %}
 
 {% block title %}Lista de libros - Biblioteca{% endblock %}
 
@@ -16,7 +17,6 @@
     </div>
 
     <div class="table-responsive">
-
         <table class="table table-striped table-hover table-bordered">
 
             <thead class="table-primary">
@@ -24,7 +24,9 @@
                     <th>ID</th>
                     <th>Título</th>
                     <th>Autor</th>
-                    <th>Stock</th>
+                    <th>Stock total</th>
+                    <th>Disponibles</th>
+                    <th>Prestados</th>
                     <th>Acciones</th>
                 </tr>
             </thead>
@@ -33,7 +35,6 @@
             </tbody>
 
         </table>
-
     </div>
 
 </div>
